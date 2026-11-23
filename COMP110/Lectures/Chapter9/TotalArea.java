@@ -1,8 +1,8 @@
+// Lecture slides: 59, 60
 import java.util.Random;
 
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 39, 40
  * Assumptions: The array and each Circle are non-null. The total is representable.
  */
 public class TotalArea {

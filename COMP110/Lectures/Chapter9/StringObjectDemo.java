@@ -1,6 +1,6 @@
+// Lecture slides: 7
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 4
  */
 public class StringObjectDemo {
     public static void main(String[] args) {

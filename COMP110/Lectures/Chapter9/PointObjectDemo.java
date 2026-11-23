@@ -1,8 +1,8 @@
+// Lecture slides: 44
 import java.awt.geom.Point2D;
 
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 36
  */
 public class PointObjectDemo {
     public static void main(String[] args) {

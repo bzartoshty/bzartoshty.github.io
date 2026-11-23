@@ -1,6 +1,6 @@
+// Lecture slides: 55
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 21
  */
 public class ReassignObjectDemo {
     static void replace(Circle circle) {

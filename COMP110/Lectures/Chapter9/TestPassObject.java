@@ -1,6 +1,6 @@
+// Lecture slides: 53
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 20
  */
 public class TestPassObject {
     static void change(int number, Circle circle) {

@@ -1,8 +1,8 @@
+// Lecture slides: 43
 import java.util.Random;
 
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 35
  */
 public class RandomObjectDemo {
     public static void main(String[] args) {

@@ -1,6 +1,6 @@
+// Lecture slides: 41
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 29
  */
 public class TestRectangle {
     public static void main(String[] args) {

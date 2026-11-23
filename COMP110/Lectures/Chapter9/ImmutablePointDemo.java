@@ -1,6 +1,6 @@
+// Lecture slides: 68
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 46
  */
 public class ImmutablePointDemo {
     public static void main(String[] args) {

@@ -1,47 +1,35 @@
-/**
- * COMP 110 - Chapter 9: Objects and Classes
- * Slides 24, 25, 26, 27, 28
- * Assumptions: Dimensions are finite and nonnegative. Calculated results must be representable for finite results.
- */
+// Lecture slides: 36, 37, 38, 39, 40
+/** Invalid dimensions keep their current value, initially 1.0. */
 public class Rectangle {
-    private double length;
-    private double width;
+    private double length = 1.0;
+    private double width = 1.0;
 
-    public Rectangle() {
-        this(1.0, 1.0);
-    }
+    public Rectangle() { this(1.0, 1.0); }
 
     public Rectangle(double length, double width) {
-        validate(length);
-        validate(width);
-        this.length = length;
-        this.width = width;
+        setLength(length);
+        setWidth(width);
     }
 
     public double getLength() { return length; }
     public double getWidth() { return width; }
 
     public void setLength(double length) {
-        validate(length);
-        this.length = length;
-    }
-
-    public void setWidth(double width) {
-        validate(width);
-        this.width = width;
-    }
-
-    private static void validate(double value) {
-        if (!Double.isFinite(value) || value < 0) {
-            throw new IllegalArgumentException("Invalid dimension");
+        if (length >= 0 && length <= Double.MAX_VALUE) {
+            this.length = length;
+        } else {
+            System.out.println("Length must be finite and nonnegative.");
         }
     }
 
-    public double getArea() {
-        return length * width;
+    public void setWidth(double width) {
+        if (width >= 0 && width <= Double.MAX_VALUE) {
+            this.width = width;
+        } else {
+            System.out.println("Width must be finite and nonnegative.");
+        }
     }
 
-    public double getPerimeter() {
-        return 2 * (length + width);
-    }
+    public double getArea() { return length * width; }
+    public double getPerimeter() { return 2 * (length + width); }
 }

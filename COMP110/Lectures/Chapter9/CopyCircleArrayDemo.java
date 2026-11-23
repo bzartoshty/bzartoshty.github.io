@@ -1,6 +1,6 @@
+// Lecture slides: 63, 64
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 41, 42
  * Assumptions: All elements are non-null.
  */
 public class CopyCircleArrayDemo {

@@ -1,6 +1,6 @@
+// Lecture slides: 69
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 47
  * Assumptions: Input values is non-null. The class copies its private int array on input and output.
  */
 public final class ImmutableScores {

@@ -1,8 +1,8 @@
+// Lecture slides: 42
 import java.util.Date;
 
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 34
  */
 public class DateObjectDemo {
     public static void main(String[] args) {

@@ -1,6 +1,6 @@
+// Lecture slides: 72
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 30
  */
 public class FieldScopeDemo {
     private int value = 2;

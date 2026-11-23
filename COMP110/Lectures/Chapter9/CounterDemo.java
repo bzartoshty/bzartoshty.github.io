@@ -1,6 +1,6 @@
+// Lecture slides: 99
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 65
  */
 public class CounterDemo {
     public static void main(String[] args) {

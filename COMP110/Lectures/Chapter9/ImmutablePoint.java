@@ -1,6 +1,6 @@
+// Lecture slides: 67
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 45
  * Assumptions: The class is final and contains only private final primitive state.
  */
 public final class ImmutablePoint {

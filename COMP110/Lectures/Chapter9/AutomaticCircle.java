@@ -1,6 +1,6 @@
+// Lecture slides: 14
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 14
  * Assumptions: No constructors are declared, so the compiler supplies the default no-argument constructor.
  */
 public class AutomaticCircle {

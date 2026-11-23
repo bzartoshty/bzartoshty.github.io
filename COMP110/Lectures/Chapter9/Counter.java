@@ -1,20 +1,16 @@
-/**
- * COMP 110 - Chapter 9: Objects and Classes
- * Slides 64
- * Assumptions: increment throws ArithmeticException rather than wrapping if count reaches Integer.MAX_VALUE.
- */
+// Lecture slides: 98
+/** The counter stays at Integer.MAX_VALUE when it cannot increase. */
 public class Counter {
     private int count;
 
     public void increment() {
-        count = Math.incrementExact(count);
+        if (count < Integer.MAX_VALUE) {
+            count++;
+        } else {
+            System.out.println("Counter is already at its maximum.");
+        }
     }
 
-    public void reset() {
-        count = 0;
-    }
-
-    public int getCount() {
-        return count;
-    }
+    public void reset() { count = 0; }
+    public int getCount() { return count; }
 }

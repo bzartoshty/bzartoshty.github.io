@@ -1,6 +1,6 @@
+// Lecture slides: 57
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 38
  */
 public class CircleArrayDemo {
     public static void main(String[] args) {

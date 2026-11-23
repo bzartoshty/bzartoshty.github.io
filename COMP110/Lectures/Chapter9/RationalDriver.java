@@ -1,6 +1,6 @@
+// Lecture slides: 89
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 59
  */
 public class RationalDriver {
     public static void main(String[] args) {

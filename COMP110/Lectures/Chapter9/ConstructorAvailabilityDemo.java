@@ -1,6 +1,6 @@
+// Lecture slides: 16
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 16
  */
 public class ConstructorAvailabilityDemo {
     public static void main(String[] args) {

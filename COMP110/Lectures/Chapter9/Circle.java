@@ -1,10 +1,7 @@
-/**
- * COMP 110 - Chapter 9: Objects and Classes
- * Slides 6, 7, 8, 9, 10, 31
- * Assumptions: Radius is finite and nonnegative. Area/perimeter must be representable for meaningful finite results. Count tracks successful constructions, not live objects.
- */
+// Lecture slides: 10, 11, 13, 18, 19, 47, 52, 73
+/** A circle with a finite, nonnegative radius. */
 public class Circle {
-    private double radius;
+    private double radius = 1.0;
     private static int createdCount;
 
     public Circle() {
@@ -12,35 +9,23 @@ public class Circle {
     }
 
     public Circle(double radius) {
-        validateRadius(radius);
-        this.radius = radius;
+        setRadius(radius);
         createdCount++;
     }
 
-    public double getRadius() {
-        return radius;
-    }
+    public double getRadius() { return radius; }
 
+    // Invalid values leave the current radius unchanged.
+    // During construction, the initial radius is 1.0.
     public void setRadius(double radius) {
-        validateRadius(radius);
-        this.radius = radius;
-    }
-
-    private static void validateRadius(double radius) {
-        if (!Double.isFinite(radius) || radius < 0) {
-            throw new IllegalArgumentException("Invalid radius");
+        if (radius >= 0 && radius <= Double.MAX_VALUE) {
+            this.radius = radius;
+        } else {
+            System.out.println("Radius must be finite and nonnegative.");
         }
     }
 
-    public double getArea() {
-        return Math.PI * radius * radius;
-    }
-
-    public double getPerimeter() {
-        return 2 * Math.PI * radius;
-    }
-
-    public static int getCreatedCount() {
-        return createdCount;
-    }
+    public double getArea() { return Math.PI * radius * radius; }
+    public double getPerimeter() { return 2 * Math.PI * radius; }
+    public static int getCreatedCount() { return createdCount; }
 }

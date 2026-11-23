@@ -1,6 +1,6 @@
+// Lecture slides: 31
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 18
  */
 public class DefaultFieldsDemo {
     public static void main(String[] args) {
@@ -10,6 +10,6 @@ public class DefaultFieldsDemo {
         System.out.println(item.name);
         Circle missing = null;
         System.out.println(missing == null);
-        // missing.getArea(); // NullPointerException at run time.
+        if (missing != null) System.out.println(missing.getArea());
     }
 }

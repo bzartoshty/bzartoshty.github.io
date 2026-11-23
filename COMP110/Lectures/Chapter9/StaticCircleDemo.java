@@ -1,6 +1,6 @@
+// Lecture slides: 48
 /**
  * COMP 110 - Chapter 9: Objects and Classes
- * Slides 32
  */
 public class StaticCircleDemo {
     public static void main(String[] args) {
