@@ -1,4 +1,4 @@
-// Lecture slides: 57
+// Lecture slides: 55
 /**
  * COMP 110 - Chapter 9: Objects and Classes
  */

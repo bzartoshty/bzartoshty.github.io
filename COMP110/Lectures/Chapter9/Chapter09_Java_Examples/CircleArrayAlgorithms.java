@@ -1,4 +1,4 @@
-// Lecture slides: 61, 62
+// Lecture slides: 59, 60
 /** More array-of-object examples from the original Chapter 09 outline. */
 public class CircleArrayAlgorithms {
     // Return null for an absent or empty array. Skip uninitialized slots.

@@ -1,42 +1,60 @@
-# Chapter 09: Objects and Classes
+# Chapter 09 Objects and Classes
 
-The revised 99-slide lecture follows the older Chapter 09 topic order and includes the reference-tracing and visibility diagrams, expanded Java examples, and traditional boundary checks.
+The simplified 96-slide lecture covers classes, constructors, references,
+encapsulation, object arrays, immutability, and a Rational case study.
+The library examples use String and Random.
 
-- [Slides for reading or printing (PDF)](Chapter9.pdf)
-- [Editable slides (PowerPoint)](Chapter9.pptx)
-- [Complete materials (ZIP)](Chapter09_Revised_Bundle.zip)
-- [IntelliJ project (ZIP)](Chapter09_IntelliJ_Project.zip)
-- [Java source folder and slide index](Chapter09_Java_Examples/README.txt)
+- [Slide PDF](Chapter9.pdf)
+- [Editable PowerPoint](Chapter9.pptx)
+- [Complete materials ZIP](Chapter09_Revised_Bundle.zip)
+- [IntelliJ project ZIP](Chapter09_IntelliJ_Project.zip)
+- [Java sources and slide index](Chapter09_Java_Examples/README.txt)
 
-Extract the complete ZIP before opening the PowerPoint's Java links. Keep its source folder beside the presentation. On the website, each Java example also remains available directly in this chapter folder so existing course-page links keep working.
+Extract the complete ZIP before opening the PowerPoint's Java links. Keep
+Chapter09_Java_Examples beside the presentation. Direct Java links on the
+course page also remain available in this chapter folder.
 
-## Running the examples
+## Run the examples
 
-Use Java 8 or newer. Compile these files together in their chapter folder:
+Use Java 8 or newer. From Chapter09_Java_Examples, compile the source files:
 
 ```text
 javac *.java
-java TestCircle
+java RationalDriver
+java SumRational
+java MaxRational
 ```
 
-The model classes have no main method. To use IntelliJ, extract its ZIP, open the folder containing Chapter09.iml, and choose an installed JDK if the configured SDK 25 is unavailable. The source root is Chapter09_Java_Examples.
+For IntelliJ, extract its ZIP, open the Chapter09_IntelliJ folder, and choose
+an installed JDK. The source root is Chapter09_Java_Examples.
 
-## Console input
+## Rational case study
 
-- TestCircle: enter 2. The initial area is 12.57, then the radius changes to 3.0.
-- SumRational: enter 3. The result is 1/1 + 1/2 + 1/3 = 11/6.
-- MaxRational: enter 3 1 2 3 4 2 3. The maximum is 3/4.
+Rational uses only int fields and int calculations. The constructor reduces
+fractions, keeps the denominator positive, and represents zero as 0/1.
+Use small classroom values; arithmetic does not check for overflow.
 
-Console programs check token types before reading numbers and print a message before ending a run with invalid input.
+A zero denominator prints a message and creates 0/1. Dividing by a zero
+Rational prints a message and returns a new 0/1 object. Arithmetic otherwise
+returns a new reduced Rational and leaves its operands unchanged.
+equals(Rational) compares the reduced fields; compareTo returns -1, 0, or 1.
+Object arguments are initialized Rational objects. No exception handling is used.
 
-## Boundary rules
+## Console examples
 
-Circle and Rectangle accept finite, nonnegative dimensions, including zero. An invalid setter keeps the current value. An invalid constructor dimension keeps its initial value of 1.0. Calculated areas and perimeters must still fit in double for finite results.
+- RationalDriver prints 5/6, 1/6, 1/6, 3/2, 1/2, and true.
+- SumRational accepts 1 through 10 terms. Input `3` produces
+  `1/1 + 1/2 + 1/3 = 11/6`.
+- MaxRational reads a positive count followed by small numerator/denominator
+  pairs. Input `3 1 2 3 4 2 3` produces `3/4`.
+- Negative fractions work too: `3 -1 2 -3 4 -2 3` produces `-1/2`.
+- TestCircle: input `2` gives initial area 12.57, then changes the radius to 3.0.
 
-Counter checks Integer.MAX_VALUE before incrementing and keeps the count unchanged at the limit.
+Console input checks integer tokens and rejects zero denominators.
 
-Rational reduces fractions into int fields with a positive denominator. Invalid constructor input prints a message and uses 0/1. Arithmetic uses long intermediates, reduces the result, and explicitly checks int limits. Division by zero or an unrepresentable result prints a message and returns null. Callers check the returned reference. Rational arithmetic and comparison require non-null operands.
+## Other examples
 
-SumRational accepts n from 1 through 20 so every intermediate exact sum fits in the int fields. MaxRational accepts a count from 1 through 1000 and numerator/denominator values from -1000000 through 1000000, with a nonzero denominator.
-
-CircleArrayAlgorithms demonstrates finding the largest Circle and selection sort. Other array examples document their initialization and non-null assumptions. Counter is optional practice at the end of the lecture.
+Circle, Rectangle, Counter, array, and immutability examples retain their
+existing behavior. ImmutablePoint is a small user-defined class with two
+primitive fields. CircleArrayAlgorithms demonstrates finding a maximum and
+selection sort. Counter remains optional practice.

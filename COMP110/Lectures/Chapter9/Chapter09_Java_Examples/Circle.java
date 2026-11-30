@@ -1,4 +1,4 @@
-// Lecture slides: 10, 11, 13, 18, 19, 47, 52, 73
+// Lecture slides: 10, 11, 13, 18, 19, 45, 50, 73
 /** A circle with a finite, nonnegative radius. */
 public class Circle {
     private double radius = 1.0;

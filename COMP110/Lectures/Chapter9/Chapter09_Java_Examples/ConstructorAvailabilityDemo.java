@@ -8,6 +8,6 @@ public class ConstructorAvailabilityDemo {
         RequiredRadius explicit = new RequiredRadius(2);
         System.out.println(automatic.getRadius());
         System.out.println(explicit.getRadius());
-        // new RequiredRadius(); // No matching constructor.
+        // RequiredRadius explicit2 = new RequiredRadius(); // No matching constructor.
     }
 }

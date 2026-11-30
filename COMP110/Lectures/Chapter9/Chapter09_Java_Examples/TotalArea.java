@@ -1,4 +1,4 @@
-// Lecture slides: 59, 60
+// Lecture slides: 57, 58
 import java.util.Random;
 
 /**

@@ -1,4 +1,4 @@
-// Lecture slides: 98
+// Lecture slides: 95
 /** The counter stays at Integer.MAX_VALUE when it cannot increase. */
 public class Counter {
     private int count;
