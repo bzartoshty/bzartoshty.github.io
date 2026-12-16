@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 9, 10
+ * Slides 9, 10, 11
  * Minimum Java version for this source: 8
  */
 public class SimpleIfDemo {

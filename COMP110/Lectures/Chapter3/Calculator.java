@@ -3,7 +3,7 @@ import java.util.Locale;
 
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 71
+ * Slides 90
  * Minimum Java version for this source: 14
  * Assumptions: Finite numeric operands of ordinary magnitude; operator is a token +, -, *, or /.
  */

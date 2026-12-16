@@ -3,7 +3,7 @@ import java.util.Locale;
 
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 42
+ * Slides 49
  * Minimum Java version for this source: 8
  * Assumptions: Any double token can be checked, including NaN and Infinity.
  */

@@ -1,6 +1,6 @@
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 45
+ * Slides 52
  * Minimum Java version for this source: 8
  */
 public class DeMorganDemo {

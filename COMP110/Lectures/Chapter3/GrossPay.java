@@ -3,7 +3,7 @@ import java.util.Locale;
 
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 33
+ * Slides 86
  * Minimum Java version for this source: 8
  * Assumptions: Hypothetical marginal overtime rule; finite nonnegative inputs of ordinary magnitude.
  */

@@ -1,6 +1,6 @@
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 22
+ * Slides 24, 27
  * Minimum Java version for this source: 8
  * Assumptions: Intentional logic error: stray semicolon ends the controlled statement.
  */

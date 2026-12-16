@@ -1,0 +1,24 @@
+CHAPTER 3: SELECTIONS - SPRING 2027 REVEL EDITION
+
+Chapter03_Selections_Enhanced.pptx: 94 editable slides with instructor notes.
+Chapter03_Selections_Slides_Only.pdf: the same 94 slides, without speaker notes.
+Chapter03_Java_Examples/: 50 runnable Java files with updated slide references.
+TEST_RESULTS.txt: successful Java execution checks and sample results.
+
+Extract the entire bundle into one folder. Keep the PowerPoint and PDF beside
+the Java folder so relative sample-program links can resolve.
+Use JDK 17 or newer. Read Chapter03_Java_Examples/README.txt for compile/run steps,
+sample inputs, assumptions, and the intentional debugging examples.
+
+COVERAGE
+Sections 3.2-3.16 follow Pearson Revel Chapter 3: Selections.
+There are 14 practice quizzes aligned to Revel 3.2-3.15, with answers and
+explanations in PowerPoint speaker notes. These are original practice exercises.
+Discussions include boundary tests, random programs, BMI units, marginal taxes,
+century leap years, and reproducible lottery tests. Debugging covers section 3.16.
+Hypothetical pay bands, a calculator, and a triangle exercise remain as extensions.
+The historical 2009 tax brackets match the textbook rather than current law.
+
+SOURCE
+Pearson Revel COMP 110 Spring 2027, Chapter 3: Selections.
+https://revel-instructor.pearson.com/idc?courseId=6adf9159e7e459658b66cdad&dashboard=setup

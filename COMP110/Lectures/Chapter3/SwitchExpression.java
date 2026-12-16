@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 59
+ * Slides 70, 74
  * Minimum Java version for this source: 14
  */
 public class SwitchExpression {

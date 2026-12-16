@@ -1,6 +1,6 @@
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 20
+ * Slides 22
  * Minimum Java version for this source: 8
  * Assumptions: Intentionally brace-free example to illustrate else binding.
  */

@@ -3,7 +3,7 @@ import java.util.Locale;
 
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 35, 36
+ * Slides 88, 89
  * Minimum Java version for this source: 8
  * Assumptions: Hypothetical marginal bands at 40 and 54 hours; finite nonnegative sample inputs.
  */

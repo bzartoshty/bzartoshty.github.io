@@ -2,20 +2,35 @@ import java.util.Scanner;
 
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 51, 52
+ * Slides 60, 61, 62, 63
  * Minimum Java version for this source: 8
- * Assumptions: Toy fixed draw 37; two-digit guesses from 10-99; invalid guesses rejected.
+ * Assumptions: Random draw 00-99. Optional argument sets a fixed draw for testing.
  */
 public class LotteryDemo {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        System.out.print("Enter a two-digit guess: ");
+        System.out.print("Enter a guess from 00 to 99: ");
         int guess = input.nextInt();
-        if (guess < 10 || guess > 99) {
+        if (guess < 0 || guess > 99) {
             System.out.println("Invalid guess");
             return;
         }
-        int draw = 37;
+        int draw = (int) (Math.random() * 100);
+        if (args.length > 1) {
+            System.out.println("Usage: java LotteryDemo [fixed-draw-0-99]");
+            return;
+        }
+        if (args.length == 1) {
+            try { draw = Integer.parseInt(args[0]); }
+            catch (NumberFormatException ex) {
+                System.out.println("Invalid draw");
+                return;
+            }
+        }
+        if (draw < 0 || draw > 99) {
+            System.out.println("Invalid draw");
+            return;
+        }
         int d1 = draw / 10, d2 = draw % 10;
         int g1 = guess / 10, g2 = guess % 10;
         int prize;
@@ -28,6 +43,7 @@ public class LotteryDemo {
         } else {
             prize = 0;
         }
-        System.out.println("Points: " + prize);
+        System.out.printf("Draw: %02d%nGuess: %02d%n", draw, guess);
+        System.out.println("Textbook award: $" + prize);
     }
 }

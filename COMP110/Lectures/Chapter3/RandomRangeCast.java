@@ -1,6 +1,6 @@
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 27
+ * Slides 29, 34
  * Minimum Java version for this source: 8
  */
 public class RandomRangeCast {

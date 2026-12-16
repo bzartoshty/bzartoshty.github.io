@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 58
+ * Slides 69
  * Minimum Java version for this source: 14
  */
 public class ArrowSwitch {

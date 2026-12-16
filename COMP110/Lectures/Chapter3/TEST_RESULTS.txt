@@ -1,0 +1,592 @@
+CHAPTER 3 JAVA TEST RESULTS
+
+152 checks passed; 50 independent examples compile under JDK 17 compatibility.
+The three compiler warnings are intentional teaching cases, described in the Java README.
+
+1. AdditionQuiz | input: 0 | args:  | PASS
+What is 6 + 0?
+Correct answer: 6
+
+2. ArrowSwitch | input: 2 | args:  | PASS
+Enter day: Two
+
+3. AssociativityDemo | input:  | args:  | PASS
+12
+18
+7 7
+false
+
+4. BooleanAssignmentPitfall | input:  | args:  | PASS
+Branch taken
+true
+
+5. BooleanBasics | input:  | args:  | PASS
+true
+false
+false
+
+6. BooleanIdiom | input:  | args:  | PASS
+Even
+false
+
+7. BracedElse | input:  | args:  | PASS
+B
+
+8. Calculator | input: 5 / 2 | args:  | PASS
+Enter left operator right: 2.5
+
+9. ChineseZodiac | input: 2027 | args:  | PASS
+Enter a positive year: Textbook zodiac: Sheep
+
+10. CircleAreaSelection | input: 2 | args:  | PASS
+Enter radius: Area = 12.56636
+
+11. ClassicSwitch | input: 2 | args:  | PASS
+Enter status 0-3: Separate
+
+12. CombinedCases | input: 6 | args:  | PASS
+Enter day 0-6: Weekend
+
+13. ComparisonQuiz | input:  | args:  | PASS
+false
+true
+true
+false
+
+14. ComputeAndInterpretBMI | input: 140 65 | args:  | PASS
+Enter weight (pounds) and height (inches): BMI: 23.30
+Textbook category: Normal
+
+15. ComputeTax | input: 0 10000 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $1082.50
+
+16. ConditionalGuard | input: 10 0 | args:  | PASS
+Enter number and divisor: No quotient
+
+17. ConditionalOperator | input:  | args:  | PASS
+-1
+8 is even
+
+18. ConditionPrecedence | input:  | args:  | PASS
+false
+true
+false
+true
+
+19. DanglingElse | input:  | args:  | PASS
+Finished
+
+20. DebugGradeFixed | input: 80 | args:  | PASS
+Enter a score from 0 to 100: At least 80
+
+21. DebugGradeTrace | input:  | args:  | PASS
+DEBUG score=80
+DEBUG score>80=false
+Below 80
+
+22. DeMorganDemo | input:  | args:  | PASS
+false false
+false false
+
+23. GradeClassifier | input: 70 | args:  | PASS
+Enter score: C
+
+24. GradeOrderPitfall | input:  | args:  | PASS
+D
+
+25. GrossPay | input: 45 20 | args:  | PASS
+Enter hours and rate: Pay: $950.00
+
+26. IndependentGradesPitfall | input:  | args:  | PASS
+A
+B
+C
+D
+
+27. LeapYear | input: 1900 | args:  | PASS
+Enter a positive year: Leap year: false
+
+28. LogicalOperators | input:  | args:  | PASS
+false
+true
+true
+true
+false
+
+29. LogicalQuizCheck | input:  | args:  | PASS
+true
+false
+true
+true
+false
+
+30. LotteryDemo | input: 73 | args: 37 | PASS
+Enter a guess from 00 to 99: Draw: 37
+Guess: 73
+Textbook award: $3000
+
+31. NestedIf | input: 20 false | args:  | PASS
+Enter age and ticket (true/false): Ticket required
+
+32. OneWayIf | input: 95 | args:  | PASS
+Enter score: High score
+Finished
+
+33. PrecedenceQuiz | input:  | args:  | PASS
+false
+true
+false
+12
+7 7
+
+34. RandomDigit | input:  | args:  | PASS
+Sample: 0.38861146374644895
+Digit: 3
+
+35. RandomRangeCast | input:  | args:  | PASS
+7
+0
+5
+
+36. RangeCheck | input: 100 | args:  | PASS
+Enter score: Valid: true
+
+37. RelationalOperators | input:  | args:  | PASS
+false
+false
+true
+true
+false
+true
+
+38. SemicolonPitfall | input:  | args:  | PASS
+High score
+Finished
+
+39. SharedCaseLabels | input: 2 | args:  | PASS
+Enter day 0-6: Weekday
+
+40. ShortCircuitAnd | input: 10 0 | args:  | PASS
+Enter number and divisor: Result: false
+
+41. ShortCircuitTrace | input:  | args:  | PASS
+true 0
+false 0
+false 1
+
+42. SimpleIfDemo | input: 10 | args:  | PASS
+Enter an integer: Hi Five
+Hi Even
+
+43. SubtractionQuiz | input: 0 | args:  | PASS
+What is 3 - 2?
+Correct answer: 1
+
+44. SwapForSubtraction | input:  | args:  | PASS
+7 - 2
+5
+
+45. SwitchExpression | input: 2 | args:  | PASS
+Enter day: Two
+
+46. SwitchFallThrough | input: 2 | args:  | PASS
+Enter day: Two
+Three
+
+47. TestBooleanOperators | input: 6 | args:  | PASS
+Enter an integer: Both: true
+Either: true
+Exactly one: false
+
+48. TieredGrossPay | input: 55 20 | args:  | PASS
+Enter hours and rate: Pay: $1260.00
+
+49. TriangleClassifier | input: 3 4 5 | args:  | PASS
+Enter three side lengths: Scalene
+
+50. YieldMonthDays | input: 2000 2 | args:  | PASS
+Enter year and month: 29 days
+
+51. GradeClassifier | input: 79.9 | args:  | PASS
+Enter score: C
+
+52. GradeClassifier | input: 80 | args:  | PASS
+Enter score: B
+
+53. GradeClassifier | input: 80.1 | args:  | PASS
+Enter score: B
+
+54. GradeClassifier | input: 0 | args:  | PASS
+Enter score: F
+
+55. GradeClassifier | input: 100 | args:  | PASS
+Enter score: A
+
+56. GradeClassifier | input: -1 | args:  | PASS
+Enter score: Invalid score
+
+57. GradeClassifier | input: 101 | args:  | PASS
+Enter score: Invalid score
+
+58. GradeClassifier | input: NaN | args:  | PASS
+Enter score: Invalid score
+
+59. LeapYear | input: 2023 | args:  | PASS
+Enter a positive year: Leap year: false
+
+60. LeapYear | input: 2024 | args:  | PASS
+Enter a positive year: Leap year: true
+
+61. LeapYear | input: 1900 | args:  | PASS
+Enter a positive year: Leap year: false
+
+62. LeapYear | input: 2000 | args:  | PASS
+Enter a positive year: Leap year: true
+
+63. LotteryDemo | input: 37 | args: 37 | PASS
+Enter a guess from 00 to 99: Draw: 37
+Guess: 37
+Textbook award: $10000
+
+64. LotteryDemo | input: 73 | args: 37 | PASS
+Enter a guess from 00 to 99: Draw: 37
+Guess: 73
+Textbook award: $3000
+
+65. LotteryDemo | input: 33 | args: 37 | PASS
+Enter a guess from 00 to 99: Draw: 37
+Guess: 33
+Textbook award: $1000
+
+66. LotteryDemo | input: 55 | args: 37 | PASS
+Enter a guess from 00 to 99: Draw: 37
+Guess: 55
+Textbook award: $0
+
+67. LotteryDemo | input: -1 | args: 37 | PASS
+Enter a guess from 00 to 99: Invalid guess
+
+68. LotteryDemo | input: 100 | args: 37 | PASS
+Enter a guess from 00 to 99: Invalid guess
+
+69. LotteryDemo | input: 8 | args: 8 | PASS
+Enter a guess from 00 to 99: Draw: 08
+Guess: 08
+Textbook award: $10000
+
+70. LotteryDemo | input: 80 | args: 8 | PASS
+Enter a guess from 00 to 99: Draw: 08
+Guess: 80
+Textbook award: $3000
+
+71. LotteryDemo | input: 0 | args: 0 | PASS
+Enter a guess from 00 to 99: Draw: 00
+Guess: 00
+Textbook award: $10000
+
+72. LotteryDemo | input: 1 | args: 0 | PASS
+Enter a guess from 00 to 99: Draw: 00
+Guess: 01
+Textbook award: $1000
+
+73. LotteryDemo | input: 11 | args: 11 | PASS
+Enter a guess from 00 to 99: Draw: 11
+Guess: 11
+Textbook award: $10000
+
+74. TieredGrossPay | input: 40 20 | args:  | PASS
+Enter hours and rate: Pay: $800.00
+
+75. TieredGrossPay | input: 41 20 | args:  | PASS
+Enter hours and rate: Pay: $830.00
+
+76. TieredGrossPay | input: 54 20 | args:  | PASS
+Enter hours and rate: Pay: $1220.00
+
+77. TieredGrossPay | input: 55 20 | args:  | PASS
+Enter hours and rate: Pay: $1260.00
+
+78. DebugGradeFixed | input: 79.9 | args:  | PASS
+Enter a score from 0 to 100: Below 80
+
+79. DebugGradeFixed | input: 80 | args:  | PASS
+Enter a score from 0 to 100: At least 80
+
+80. DebugGradeFixed | input: 80.1 | args:  | PASS
+Enter a score from 0 to 100: At least 80
+
+81. DebugGradeFixed | input: -1 | args:  | PASS
+Enter a score from 0 to 100: Invalid score
+
+82. TriangleClassifier | input: 3 3 3 | args:  | PASS
+Enter three side lengths: Equilateral
+
+83. TriangleClassifier | input: 3 3 4 | args:  | PASS
+Enter three side lengths: Isosceles
+
+84. TriangleClassifier | input: 3 4 5 | args:  | PASS
+Enter three side lengths: Scalene
+
+85. TriangleClassifier | input: 1 2 3 | args:  | PASS
+Enter three side lengths: Not a triangle
+
+86. ComputeAndInterpretBMI | input: 0 65 | args:  | PASS
+Enter weight (pounds) and height (inches): Invalid input: Weight and height must be positive and finite
+
+87. ComputeAndInterpretBMI | input: 140 0 | args:  | PASS
+Enter weight (pounds) and height (inches): Invalid input: Weight and height must be positive and finite
+
+88. ComputeAndInterpretBMI | input: NaN 65 | args:  | PASS
+Enter weight (pounds) and height (inches): Invalid input: Weight and height must be positive and finite
+
+89. ComputeTax | input: 0 0 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $0.00
+
+90. ComputeTax | input: 0 8350 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $835.00
+
+91. ComputeTax | input: 0 33950 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $4675.00
+
+92. ComputeTax | input: 0 82250 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $16750.00
+
+93. ComputeTax | input: 0 171550 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $41754.00
+
+94. ComputeTax | input: 0 372950 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $108216.00
+
+95. ComputeTax | input: 0 8350.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $835.00
+
+96. ComputeTax | input: 0 33950.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $4675.00
+
+97. ComputeTax | input: 0 82250.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $16750.00
+
+98. ComputeTax | input: 0 171550.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $41754.00
+
+99. ComputeTax | input: 0 372950.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $108216.00
+
+100. ComputeTax | input: 0 400000 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $117683.50
+
+101. ComputeTax | input: 1 0 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $0.00
+
+102. ComputeTax | input: 1 16700 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $1670.00
+
+103. ComputeTax | input: 1 67900 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $9350.00
+
+104. ComputeTax | input: 1 137050 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $26637.50
+
+105. ComputeTax | input: 1 208850 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $46741.50
+
+106. ComputeTax | input: 1 372950 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $100894.50
+
+107. ComputeTax | input: 1 16700.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $1670.00
+
+108. ComputeTax | input: 1 67900.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $9350.00
+
+109. ComputeTax | input: 1 137050.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $26637.50
+
+110. ComputeTax | input: 1 208850.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $46741.50
+
+111. ComputeTax | input: 1 372950.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $100894.50
+
+112. ComputeTax | input: 1 400000 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $110362.00
+
+113. ComputeTax | input: 2 0 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $0.00
+
+114. ComputeTax | input: 2 8350 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $835.00
+
+115. ComputeTax | input: 2 33950 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $4675.00
+
+116. ComputeTax | input: 2 68525 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $13318.75
+
+117. ComputeTax | input: 2 104425 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $23370.75
+
+118. ComputeTax | input: 2 186475 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $50447.25
+
+119. ComputeTax | input: 2 8350.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $835.00
+
+120. ComputeTax | input: 2 33950.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $4675.00
+
+121. ComputeTax | input: 2 68525.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $13318.75
+
+122. ComputeTax | input: 2 104425.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $23370.75
+
+123. ComputeTax | input: 2 186475.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $50447.25
+
+124. ComputeTax | input: 2 400000 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $125181.00
+
+125. ComputeTax | input: 3 0 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $0.00
+
+126. ComputeTax | input: 3 11950 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $1195.00
+
+127. ComputeTax | input: 3 45500 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $6227.50
+
+128. ComputeTax | input: 3 117450 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $24215.00
+
+129. ComputeTax | input: 3 190200 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $44585.00
+
+130. ComputeTax | input: 3 372950 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $104892.50
+
+131. ComputeTax | input: 3 11950.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $1195.00
+
+132. ComputeTax | input: 3 45500.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $6227.50
+
+133. ComputeTax | input: 3 117450.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $24215.00
+
+134. ComputeTax | input: 3 190200.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $44585.00
+
+135. ComputeTax | input: 3 372950.01 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $104892.50
+
+136. ComputeTax | input: 3 400000 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Tax: $114360.00
+
+137. ComputeTax | input: 4 10000 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Invalid input: Status must be 0, 1, 2, or 3
+
+138. ComputeTax | input: 0 -1 | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Invalid input: Income must be nonnegative and finite
+
+139. ComputeTax | input: 0 NaN | args:  | PASS
+Historical 2009 textbook tax example
+Enter filing status (0-3) and taxable income: Invalid input: Income must be nonnegative and finite
+
+140. ChineseZodiac | input: 2027 | args:  | PASS
+Enter a positive year: Textbook zodiac: Sheep
+
+141. ChineseZodiac | input: 2024 | args:  | PASS
+Enter a positive year: Textbook zodiac: Dragon
+
+142. ChineseZodiac | input: 1900 | args:  | PASS
+Enter a positive year: Textbook zodiac: Rat
+
+143. ChineseZodiac | input: 0 | args:  | PASS
+Enter a positive year: Invalid year
+
+144. ShortCircuitAnd | input: 10 0 | args:  | PASS
+Enter number and divisor: Result: false
+
+145. ConditionalGuard | input: 10 0 | args:  | PASS
+Enter number and divisor: No quotient
+
+146. SwitchFallThrough | input: 2 | args:  | PASS
+Enter day: Two
+Three
+
+147. YieldMonthDays | input: 2000 2 | args:  | PASS
+Enter year and month: 29 days
+
+148. YieldMonthDays | input: 1900 2 | args:  | PASS
+Enter year and month: 28 days
+
+149. AdditionQuiz | input: correct response | args:  | PASS
+What is 4 + 3?
+Correct
+
+
+150. AdditionQuiz | input: incorrect response | args:  | PASS
+What is 1 + 4?
+Correct answer: 5
+
+
+151. SubtractionQuiz | input: correct response | args:  | PASS
+What is 4 - 3?
+Correct
+
+
+152. SubtractionQuiz | input: incorrect response | args:  | PASS
+What is 7 - 7?
+Correct answer: 0

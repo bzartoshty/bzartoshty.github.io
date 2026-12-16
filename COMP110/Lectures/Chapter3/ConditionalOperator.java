@@ -1,6 +1,6 @@
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 63
+ * Slides 75
  * Minimum Java version for this source: 8
  */
 public class ConditionalOperator {

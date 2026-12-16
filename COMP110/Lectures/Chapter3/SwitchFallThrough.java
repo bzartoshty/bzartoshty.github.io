@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 55, 56
+ * Slides 66, 67
  * Minimum Java version for this source: 8
  * Assumptions: Intentional colon-label fall-through demonstration.
  */

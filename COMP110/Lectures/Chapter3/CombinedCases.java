@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 60
+ * Slides 71
  * Minimum Java version for this source: 14
  * Assumptions: Day numbering: Sunday is 0 and Saturday is 6.
  */

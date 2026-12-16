@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 74
+ * Slides 93
  * Minimum Java version for this source: 8
  * Assumptions: Int tokens; accepts side range 1-1000000 so sums fit int; rejects degenerate triples.
  */

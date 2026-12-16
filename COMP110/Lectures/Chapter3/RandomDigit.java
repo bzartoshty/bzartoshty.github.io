@@ -1,6 +1,6 @@
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 26
+ * Slides 28
  * Minimum Java version for this source: 8
  * Assumptions: Digit is from 0 through 9; output varies across runs.
  */

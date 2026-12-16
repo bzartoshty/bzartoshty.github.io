@@ -3,7 +3,7 @@ import java.util.Locale;
 
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 11
+ * Slides 12, 13
  * Minimum Java version for this source: 8
  * Assumptions: Finite numeric radius of ordinary magnitude; negative values are rejected.
  */

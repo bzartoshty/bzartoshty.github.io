@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 19
+ * Slides 17
  * Minimum Java version for this source: 8
  * Assumptions: Hypothetical admission rule: at least 18 and has a ticket.
  */

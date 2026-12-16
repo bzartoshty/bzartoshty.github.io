@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 30
+ * Slides 32
  * Minimum Java version for this source: 8
  * Assumptions: Reads an integer answer; generated operands are reordered so first >= second.
  */

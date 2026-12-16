@@ -3,7 +3,7 @@ import java.util.Locale;
 
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 14, 15
+ * Slides 15, 16, 19
  * Minimum Java version for this source: 8
  * Assumptions: Reads a double score; rejects nonfinite values and values outside 0-100.
  */

@@ -1,6 +1,6 @@
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 16
+ * Slides 20
  * Minimum Java version for this source: 8
  * Assumptions: Intentional logic error: overlapping categories are ordered incorrectly.
  */

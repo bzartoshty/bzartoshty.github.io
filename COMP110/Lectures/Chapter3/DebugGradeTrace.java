@@ -1,6 +1,6 @@
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 70
+ * Slides 83
  * Minimum Java version for this source: 8
  * Assumptions: Intentional threshold error: > is used where >= is required.
  */

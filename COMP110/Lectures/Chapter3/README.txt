@@ -1,103 +1,131 @@
-CHAPTER 3: SELECTIONS - JAVA EXAMPLES
+CHAPTER 3: SELECTIONS - REVEL-ALIGNED JAVA EXAMPLES
 
-Extract the entire bundle before opening the PowerPoint. Keep this folder
-beside the presentation; links use Chapter03_Java_Examples/Filename.java.
-Use Ctrl+click in PowerPoint editing view or click in a slide show.
-Print PowerPoint using Notes Pages for slide thumbnails and teaching notes.
-The separate PDF contains slides only.
+Use JDK 17 or newer. Open this folder as a separate Java project in IntelliJ,
+or compile and run from a terminal:
+  javac -d out *.java
+  java -cp out GradeClassifier
 
-Java 17+ recommended for the complete folder. Modern switch examples require
-Java 14+. Other files use Java 8 features. Compile with: javac *.java
-Run a file, for example: java GradeClassifier
-In jGRASP, open a .java file and compile/run it. Each file is independent.
-Keep each chapter in its own folder to avoid cross-chapter class-name clashes.
+Each file has a main method and can run independently. Some examples add
+small helper methods to make the case-study calculations easy to test.
+Modern switch statements and expressions need Java 14+; JDK 17+ runs all files.
+
+Extract the complete bundle before opening the PowerPoint or PDF. Keep this
+folder beside them. The Java links point to Chapter03_Java_Examples/Filename.java.
+Use Ctrl+click in PowerPoint editing view, or click during a slide show.
+Some PDF viewers restrict local-file links; open the Java folder directly if needed.
+The PDF has slides only. PowerPoint speaker notes contain instructor answers.
 
 INPUT AND ASSUMPTIONS
-Use a period for decimal input. Scanner reads whitespace-separated tokens.
-NestedIf expects age and a true/false ticket flag, such as 20 true.
-RandomDigit prints a new sample and digit each run. AdditionQuiz and
-SubtractionQuiz ask random questions and read an integer answer.
-LotteryDemo uses fixed draw 37 for reproducible branch testing.
-Gross-pay rules are hypothetical marginal overtime bands, not payroll law.
-Leap-year programs use the Gregorian arithmetic rule on positive years.
+Use a period for decimal input and whitespace between tokens. Unless a file
+explicitly handles malformed tokens, supply the numeric/boolean token requested.
+GradeClassifier reads a score from 0 to 100. NestedIf reads age and true/false.
+AdditionQuiz and SubtractionQuiz generate questions; enter the requested answer.
+LotteryDemo now generates a random draw from 00 through 99 by default.
+For repeatable testing: java -cp out LotteryDemo 37
+Enter a guess such as 73. Inputs 8 and 08 both mean the integer 8; display is 08.
+All lottery awards are hypothetical classroom amounts. No money is wagered.
+ComputeAndInterpretBMI reads pounds and inches; positive finite input is required.
+It uses Revel's adult textbook category labels as a selection exercise.
+ComputeTax uses the HISTORICAL 2009 table in Revel, with all four filing statuses.
+It is a programming example, not current tax guidance. Statuses: 0 single,
+1 joint, 2 separate, 3 head of household. Income must be nonnegative and finite.
+ChineseZodiac uses the textbook year % 12 mapping, rather than lunar-calendar dates.
+Gross-pay rules are hypothetical exercise assumptions, not payroll law.
+Leap-year examples use the Gregorian arithmetic rule on positive years.
 TriangleClassifier accepts integer sides 1-1000000 before checking validity.
-Read each source header for its assumptions. Invalid token parsing is outside
-these examples unless a program explicitly validates that input.
 
-INTENTIONAL LOGIC ERRORS
+INTENTIONAL ERRORS FOR DISCUSSION
 GradeOrderPitfall, IndependentGradesPitfall, SemicolonPitfall,
-BooleanAssignmentPitfall, and DebugGradeTrace demonstrate specified mistakes.
-DanglingElse is deliberately brace-free. SwitchFallThrough deliberately
-continues across colon labels. These programs compile and can be traced.
+BooleanAssignmentPitfall, and DebugGradeTrace deliberately demonstrate errors.
+DanglingElse is brace-free on purpose. SwitchFallThrough deliberately omits break.
+Compiling with -Xlint:all produces one empty-statement warning and two fall-through
+warnings in those teaching files. All 50 Java files compile successfully.
+DebugGradeFixed provides the corrected boundary comparison for DebugGradeTrace.
+
+VERIFICATION
+152 Java execution checks passed. See ../TEST_RESULTS.txt.
+Tests include all 24 filing-status/bracket combinations, exact bracket boundaries,
+leading-zero and repeated-digit lottery inputs, grade boundaries, zero-divisor
+guards, leap-year century cases, and correct/incorrect random-quiz responses.
 
 SLIDE-TO-FILE INDEX AND SAMPLE INPUT
-Slides 4: BooleanBasics.java (Java 8+)
-Slides 6: RelationalOperators.java (Java 8+)
-Slides 7: ComparisonQuiz.java (Java 8+)
-Slides 8: OneWayIf.java (Java 8+)
+Slides 4: BooleanBasics.java
+Slides 6: RelationalOperators.java
+Slides 7: ComparisonQuiz.java
+Slides 8: OneWayIf.java
   Sample input: 95
-Slides 9, 10: SimpleIfDemo.java (Java 8+)
+Slides 9, 10, 11: SimpleIfDemo.java
   Sample input: 10
-Slides 11: CircleAreaSelection.java (Java 8+)
+Slides 12, 13: CircleAreaSelection.java
   Sample input: 2
-Slides 14, 15: GradeClassifier.java (Java 8+)
+Slides 15, 16, 19: GradeClassifier.java
   Sample input: 70
-Slides 16: GradeOrderPitfall.java (Java 8+)
-Slides 17: IndependentGradesPitfall.java (Java 8+)
-Slides 19: NestedIf.java (Java 8+)
+Slides 17: NestedIf.java
   Sample input: 20 false
-Slides 20: DanglingElse.java (Java 8+)
-Slides 21: BracedElse.java (Java 8+)
-Slides 22: SemicolonPitfall.java (Java 8+)
-Slides 23: BooleanAssignmentPitfall.java (Java 8+)
-Slides 24: BooleanIdiom.java (Java 8+)
-Slides 26: RandomDigit.java (Java 8+)
-Slides 27: RandomRangeCast.java (Java 8+)
-Slides 28: AdditionQuiz.java (Java 8+)
+Slides 20: GradeOrderPitfall.java
+Slides 21: IndependentGradesPitfall.java
+Slides 22: DanglingElse.java
+Slides 23: BracedElse.java
+Slides 24, 27: SemicolonPitfall.java
+Slides 25: BooleanAssignmentPitfall.java
+Slides 26: BooleanIdiom.java
+Slides 28: RandomDigit.java
+Slides 29, 34: RandomRangeCast.java
+Slides 30: AdditionQuiz.java
   Input: answer the generated question.
-Slides 29: SwapForSubtraction.java (Java 8+)
-Slides 30: SubtractionQuiz.java (Java 8+)
+Slides 31: SwapForSubtraction.java
+Slides 32: SubtractionQuiz.java
   Input: answer the generated question.
-Slides 33: GrossPay.java (Java 8+)
-  Sample input: 45 20
-Slides 35, 36: TieredGrossPay.java (Java 8+)
-  Sample input: 55 20
-Slides 40: LogicalOperators.java (Java 8+)
-Slides 41: TestBooleanOperators.java (Java 8+)
+Slides 35, 36, 37, 38: ComputeAndInterpretBMI.java
+Slides 39, 40, 41, 42, 43: ComputeTax.java
+Slides 47: LogicalOperators.java
+Slides 48: TestBooleanOperators.java
   Sample input: 6
-Slides 42: RangeCheck.java (Java 8+)
+Slides 49: RangeCheck.java
   Sample input: 100
-Slides 43: ShortCircuitAnd.java (Java 8+)
+Slides 50: ShortCircuitAnd.java
   Sample input: 10 0
-Slides 44: ShortCircuitTrace.java (Java 8+)
-Slides 45: DeMorganDemo.java (Java 8+)
-Slides 48, 49: LeapYear.java (Java 8+)
+Slides 51: ShortCircuitTrace.java
+Slides 52: DeMorganDemo.java
+Slides 53: LogicalQuizCheck.java
+Slides 55, 56, 57, 58: LeapYear.java
   Sample input: 1900
-Slides 51, 52: LotteryDemo.java (Java 8+)
+Slides 60, 61, 62, 63: LotteryDemo.java
   Sample input: 73
-Slides 53: ClassicSwitch.java (Java 8+)
+Slides 64: ClassicSwitch.java
   Sample input: 2
-Slides 55, 56: SwitchFallThrough.java (Java 8+)
+Slides 66, 67: SwitchFallThrough.java
   Sample input: 2
-Slides 57: SharedCaseLabels.java (Java 8+)
+Slides 68: SharedCaseLabels.java
   Sample input: 2
-Slides 58: ArrowSwitch.java (Java 14+)
+Slides 69: ArrowSwitch.java
   Sample input: 2
-Slides 59: SwitchExpression.java (Java 14+)
+Slides 70, 74: SwitchExpression.java
   Sample input: 2
-Slides 60: CombinedCases.java (Java 14+)
+Slides 71: CombinedCases.java
   Sample input: 6
-Slides 61: YieldMonthDays.java (Java 14+)
+Slides 72: YieldMonthDays.java
   Sample input: 2000 2
-Slides 63: ConditionalOperator.java (Java 8+)
-Slides 64: ConditionalGuard.java (Java 8+)
+Slides 73: ChineseZodiac.java
+Slides 75: ConditionalOperator.java
+Slides 76, 77: ConditionalGuard.java
   Sample input: 10 0
-Slides 66: ConditionPrecedence.java (Java 8+)
-Slides 67: AssociativityDemo.java (Java 8+)
-Slides 70: DebugGradeTrace.java (Java 8+)
-Slides 71: Calculator.java (Java 14+)
+Slides 79: ConditionPrecedence.java
+Slides 80: AssociativityDemo.java
+Slides 81: PrecedenceQuiz.java
+Slides 83: DebugGradeTrace.java
+Slides 84: DebugGradeFixed.java
+Slides 86: GrossPay.java
+  Sample input: 45 20
+Slides 88, 89: TieredGrossPay.java
+  Sample input: 55 20
+Slides 90: Calculator.java
   Sample input: 5 / 2
-Slides 74: TriangleClassifier.java (Java 8+)
+Slides 93: TriangleClassifier.java
   Sample input: 3 4 5
-Slides 46: LogicalQuizCheck.java (Java 8+)
-Slides 68: PrecedenceQuiz.java (Java 8+)
+
+NEW CASE-STUDY SAMPLE INPUTS
+ComputeAndInterpretBMI.java: 140 65
+ComputeTax.java: 0 10000
+ChineseZodiac.java: 2027
+DebugGradeFixed.java: 80

@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 43
+ * Slides 50
  * Minimum Java version for this source: 8
  * Assumptions: Integer arithmetic; guard skips division when divisor is zero.
  */

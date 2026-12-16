@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 41
+ * Slides 48
  * Minimum Java version for this source: 8
  */
 public class TestBooleanOperators {

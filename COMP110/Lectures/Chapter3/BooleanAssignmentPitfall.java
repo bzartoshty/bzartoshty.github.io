@@ -1,6 +1,6 @@
 /**
  * COMP 110 - Chapter 3: Selections
- * Slides 23
+ * Slides 25
  * Minimum Java version for this source: 8
  * Assumptions: Intentional mistake: boolean assignment used in a condition.
  */
