@@ -1,55 +1,12 @@
+/* COMP 182 Lecture 02: Rectangle. Java 17+. */
 public class Rectangle extends GeometricObject {
-   private double width;
-   private double height;
-
-   public Rectangle() {
-   }
-
-   public Rectangle( double width, double height) {
-      this.width = width;
-      this.height = height;
-   }
-
-   public Rectangle(double width, double height, String color, boolean filled) {
-      this.width = width;
-      this.height = height;
-      setColor(color);
-      setFilled(filled);
-   }
-
-   /** Return width */
-   public double getWidth() {
-      return width;
-   }
-
-   /** Set a new width */
-   public void setWidth(double width) {
-      this.width = width;
-   }
-
-   /** Return height */
-   public double getHeight() {
-      return height;
-   }
-
-   /** Set a new height */
-   public void setHeight(double height) {
-      this.height = height;
-   }
-
-   /** Return area */
-   @Override
-   public double getArea() {
-      return width * height;
-   }
-
-   /** Return perimeter */
-   public double getPerimeter() {
-      return 2 * (width + height);
-   }
-   
-   @Override
-   public String toString(){
-      return super.toString()+"\n"+"Rectangle height: "+height+", width: "+width;
-   }
+    private final double width, height;
+    Rectangle(double width, double height, String color) {
+        super(color);
+        if (!Double.isFinite(width) || !Double.isFinite(height) || width < 0 || height < 0)
+            throw new IllegalArgumentException("dimensions");
+        this.width = width; this.height = height;
+    }
+    @Override public double getArea() { return width * height; }
+    @Override public double getPerimeter() { return 2 * (width + height); }
 }
