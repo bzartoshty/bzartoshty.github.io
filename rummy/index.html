@@ -62,7 +62,11 @@ function board(){
  const table=node('table'),head=table.createTHead().insertRow();head.append(node('th','Round'));g.names.forEach((_,i)=>head.append(node('th',nameAt(i))));
  const body=table.createTBody();
  function line(parent,label,s,w){const row=parent.insertRow();row.append(node('th',label));s.forEach((v,i)=>row.append(node('td',(w===i?'★ ':'')+signed(v),v>0?'plus':v<0?'neg':'')))}
- g.rounds.forEach((r,i)=>line(body,i+1,r.s,r.w));line(table.createTFoot(),'Total',totals);$('board').append(table)
+ g.rounds.forEach((r,i)=>line(body,i+1,r.s,r.w));const foot=table.createTFoot();
+ const losses=g.names.map((_,i)=>g.rounds.reduce((sum,r)=>sum+Math.min(0,r.s[i]),0));
+ line(foot,'Won',totals.map((net,i)=>net-losses[i]));
+ line(foot,'Lost',losses);
+ line(foot,'Net total',totals);$('board').append(table)
 }
 function render(msg=''){names();entries();board();persist();$('message').textContent=msg}
 $('add').onclick=()=>{g.names.push('');g.draft.push('');render();$('names').lastChild.querySelector('input').focus()};
