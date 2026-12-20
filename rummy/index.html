@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103c33"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Rummy Scorekeeper</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2e9;color:#113c33;font:16px system-ui,sans-serif}main{max-width:650px;margin:auto;padding:18px 13px 50px}header,section{padding:18px;border-radius:20px;margin-bottom:14px;background:white;box-shadow:0 3px 12px #193a2810}header{background:#103c33;color:#fffbed;display:flex;align-items:center;justify-content:space-between;padding:24px 18px}h1{font: bold 31px Georgia;margin:0}h2,summary{font-size:18px;font-weight:700;margin:0}summary{cursor:pointer}small{font-size:12px;letter-spacing:2px;color:#cde498}i{display:inline-block;background:ivory;color:#bb4233;padding:7px;border-radius:5px;font:bold 20px Georgia;box-shadow:0 3px #d1c8ac}i:first-child{transform:rotate(-12deg)}i:nth-child(2){color:#276699;position:relative;top:-4px}i:last-child{transform:rotate(12deg);color:#204335}
+.row{display:flex;align-items:center;gap:8px;margin:10px 0}.grow{flex:1;min-width:0;overflow-wrap:anywhere}button,input,select{font:inherit;color:inherit;border-radius:11px;min-height:45px;padding:10px;border:1px solid #d5dfda;background:#fff;min-width:0}button{background:#e8efe9;border:0;font-weight:650;cursor:pointer}button:disabled{opacity:.42;cursor:default}select,.primary{width:100%}.primary{color:white;background:#12634d;font-weight:bold;margin-top:12px;padding:14px}p{font-size:14px;color:#52695f;line-height:1.5}input.loss{width:85px;text-align:center;color:#ae3825;font-size:19px;font-weight:650}.minus,.neg{color:#b33a28}.plus{color:#087248;font-weight:bold}.award{background:#eaf4d8;padding:13px;border-radius:12px;font-weight:bold;overflow-wrap:anywhere}.scroll{overflow:auto}table{border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:12px;white-space:nowrap;border-bottom:1px solid #e4ece8}tr>*:first-child{position:sticky;left:0;background:white;text-align:left}tfoot tr>*{background:#eaf4d8!important;font-weight:bold}dialog{border:none;border-radius:16px;color:inherit;width:min(340px,90%)}dialog::backdrop{background:#102c2588}footer{text-align:center;font-size:12px;color:#53665b}#message{font-size:14px;margin-top:8px}label{font-weight:600;display:block;margin:14px 0 7px}
+</style></head><body><main>
+<header><div><small>SCOREKEEPER</small><h1>Rummy</h1></div><div aria-hidden="true"><i>1</i> <i>2</i> <i>3</i></div></header>
+<section><details id="setup" open><summary id="count">Players</summary><div id="names"></div><button id="add">＋ Add player</button><p id="hint"></p></details></section>
+<section><h2 id="round"></h2><label for="winner">Who won?</label><select id="winner"></select>
+<p>Enter each loss in points. The minus sign is automatic. The winner gets the sum of all losses.</p>
+<div id="entries"></div><div id="award" class="award" aria-live="polite"></div>
+<button class="primary" id="save">Save round</button><div class="row"><button class="grow" id="undo">Undo last round</button><button class="grow" id="reset">New game</button></div><div role="status" id="message"></div></section>
+<section><h2>Scoreboard</h2><p id="lead"></p><div class="scroll" id="board"></div></section>
+<footer id="storage"></footer></main>
+<dialog id="ask"><h2 id="prompt"></h2><p id="note"></p><form method="dialog" class="row"><button value="cancel">Cancel</button><button id="yes" value="yes" class="grow"></button></form></dialog>
+<script>
+const $=id=>document.getElementById(id),key='rummy-scorekeeper-v2';
+let g={names:['',''],draft:['',''],rounds:[],win:-1};
+try{const old=JSON.parse(localStorage.getItem(key));if(old&&Array.isArray(old.names)&&old.draft.length===old.names.length&&Array.isArray(old.rounds))g=old}catch{}
+function persist(){try{localStorage.setItem(key,JSON.stringify(g));$('storage').textContent='Saved in this browser on this device.'}catch{$('storage').textContent='Storage unavailable. Keep this page open to retain scores.'}}
+function node(tag,text='',cls=''){const e=document.createElement(tag);e.textContent=text;e.className=cls;return e}
+const nameAt=i=>g.names[i].trim()||'Player '+(i+1),signed=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'0';
+function names(){
+ $('count').textContent='Players · '+g.names.length+' / 8';$('names').replaceChildren();
+ g.names.forEach((n,i)=>{
+ const row=node('div','','row'),input=node('input','','grow'),remove=node('button','×');
+ input.value=n;input.maxLength=30;input.placeholder='Player '+(i+1);input.setAttribute('aria-label',input.placeholder+' name');
+ input.oninput=()=>{g.names[i]=input.value;persist();entries();board()};
+ remove.disabled=g.names.length<=2||!!g.rounds.length;remove.setAttribute('aria-label','Remove player '+(i+1));
+ remove.onclick=()=>{g.names.splice(i,1);g.draft.splice(i,1);if(g.win===i)g.win=-1;else if(g.win>i)g.win--;render()};
+ row.append(node('span',i+1),input,remove);$('names').append(row)
+ });
+ $('add').disabled=g.names.length>=8||!!g.rounds.length;
+ $('hint').textContent=g.rounds.length?'Start a new game to change the number of players.':'Enter names for 2 to 8 players.'
+}
+function scores(){const s=g.draft.map((n,i)=>i===g.win?0:-Math.abs(Number(n)));if(g.win>=0)s[g.win]=-s.reduce((a,b)=>a+b,0);return s}
+function preview(){
+ $('save').disabled=g.win<0;
+ if(g.win<0){$('award').textContent='Choose a winner to calculate points.';return}
+ const s=scores();$('award').textContent=nameAt(g.win)+' receives +'+s[g.win]+' points';$('credit').textContent='+'+s[g.win]
+}
+function entries(){
+ $('round').textContent='Round '+(g.rounds.length+1);
+ $('winner').replaceChildren(new Option('Select winner',-1));$('entries').replaceChildren();
+ g.names.forEach((n,i)=>{
+ $('winner').add(new Option(nameAt(i),i));const row=node('div','','row');row.append(node('strong',nameAt(i),'grow'));
+ if(i===g.win){const credit=node('strong','','plus');credit.id='credit';row.append(credit)}
+ else{const input=node('input','','loss');input.inputMode='numeric';input.placeholder='0';input.value=g.draft[i];input.setAttribute('aria-label',nameAt(i)+' loss');
+ input.oninput=()=>{input.value=input.value.replace(/[^0-9]/g,'').slice(0,8);g.draft[i]=input.value;persist();preview()};
+ input.onfocus=()=>input.select();row.append(node('strong','−','minus'),input)}
+ $('entries').append(row)
+ });$('winner').value=g.win;preview()
+}
+function board(){
+ $('undo').disabled=!g.rounds.length;$('board').replaceChildren();
+ if(!g.rounds.length){$('lead').textContent='No rounds played yet.';return}
+ const totals=g.names.map((_,i)=>g.rounds.reduce((v,r)=>v+r.s[i],0)),best=Math.max(...totals);
+ $('lead').textContent='Leading · '+totals.map((v,i)=>v===best?nameAt(i):'').filter(Boolean).join(' & ')+' · '+signed(best);
+ const table=node('table'),head=table.createTHead().insertRow();head.append(node('th','Round'));g.names.forEach((_,i)=>head.append(node('th',nameAt(i))));
+ const body=table.createTBody();
+ function line(parent,label,s,w){const row=parent.insertRow();row.append(node('th',label));s.forEach((v,i)=>row.append(node('td',(w===i?'★ ':'')+signed(v),v>0?'plus':v<0?'neg':'')))}
+ g.rounds.forEach((r,i)=>line(body,i+1,r.s,r.w));line(table.createTFoot(),'Total',totals);$('board').append(table)
+}
+function render(msg=''){names();entries();board();persist();$('message').textContent=msg}
+$('add').onclick=()=>{g.names.push('');g.draft.push('');render();$('names').lastChild.querySelector('input').focus()};
+$('winner').onchange=()=>{g.win=Number($('winner').value);entries();persist();$('message').textContent=''};
+$('save').onclick=()=>{if(g.win<0)return;const s=scores(),w=g.win;g.rounds.push({s,w});g.win=-1;g.draft=g.names.map(()=>'');$('setup').open=false;render('Round '+g.rounds.length+' saved. '+nameAt(w)+' earned +'+s[w]+'.')};
+function ask(title,note,action,fn){const d=$('ask');$('prompt').textContent=title;$('note').textContent=note;$('yes').textContent=action;d.returnValue='';d.onclose=()=>{if(d.returnValue==='yes')fn()};d.showModal()}
+$('undo').onclick=()=>{const undo=()=>{const r=g.rounds.pop();g.win=r.w;g.draft=r.s.map(v=>v<0?String(-v):'');render('Last round reopened for editing.')};if(g.draft.some(Boolean)||g.win>=0)ask('Reopen the last round?','This replaces the unsaved round.','Reopen',undo);else undo()};
+$('reset').onclick=()=>ask('Start a new game?','All scores will be cleared. Player names will stay.','Clear scores',()=>{g.rounds=[];g.draft=g.names.map(()=>'');g.win=-1;$('setup').open=true;render('New game started.')});
+$('setup').open=!g.rounds.length;render();
+</script></body></html>
