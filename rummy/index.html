@@ -2,19 +2,27 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#103c33"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./rummy-icon.png">
+<link rel="icon" href="./rummy-icon.png">
+<meta name="apple-mobile-web-app-title" content="Rummy">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Rummy Scorekeeper</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f2e9;color:#113c33;font:16px system-ui,sans-serif}main{max-width:650px;margin:auto;padding:18px 13px 50px}header,section{padding:18px;border-radius:20px;margin-bottom:14px;background:white;box-shadow:0 3px 12px #193a2810}header{background:#103c33;color:#fffbed;display:flex;align-items:center;justify-content:space-between;padding:24px 18px}h1{font: bold 31px Georgia;margin:0}h2,summary{font-size:18px;font-weight:700;margin:0}summary{cursor:pointer}small{font-size:12px;letter-spacing:2px;color:#cde498}i{display:inline-block;background:ivory;color:#bb4233;padding:7px;border-radius:5px;font:bold 20px Georgia;box-shadow:0 3px #d1c8ac}i:first-child{transform:rotate(-12deg)}i:nth-child(2){color:#276699;position:relative;top:-4px}i:last-child{transform:rotate(12deg);color:#204335}
 .row{display:flex;align-items:center;gap:8px;margin:10px 0}.grow{flex:1;min-width:0;overflow-wrap:anywhere}button,input,select{font:inherit;color:inherit;border-radius:11px;min-height:45px;padding:10px;border:1px solid #d5dfda;background:#fff;min-width:0}button{background:#e8efe9;border:0;font-weight:650;cursor:pointer}button:disabled{opacity:.42;cursor:default}select,.primary{width:100%}.primary{color:white;background:#12634d;font-weight:bold;margin-top:12px;padding:14px}p{font-size:14px;color:#52695f;line-height:1.5}input.loss{width:85px;text-align:center;color:#ae3825;font-size:19px;font-weight:650}.minus,.neg{color:#b33a28}.plus{color:#087248;font-weight:bold}.award{background:#eaf4d8;padding:13px;border-radius:12px;font-weight:bold;overflow-wrap:anywhere}.scroll{overflow:auto}table{border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:12px;white-space:nowrap;border-bottom:1px solid #e4ece8}tr>*:first-child{position:sticky;left:0;background:white;text-align:left}tfoot tr>*{background:#eaf4d8!important;font-weight:bold}dialog{border:none;border-radius:16px;color:inherit;width:min(340px,90%)}dialog::backdrop{background:#102c2588}footer{text-align:center;font-size:12px;color:#53665b}#message{font-size:14px;margin-top:8px}label{font-weight:600;display:block;margin:14px 0 7px}
+main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}button{touch-action:manipulation}textarea{width:100%;font:16px monospace;border:1px solid #bbcdc5;border-radius:10px;padding:9px}#offline{text-align:center;font-size:13px}#install{margin-top:0} @media(display-mode: standalone){#install{display:none}}
 </style></head><body><main>
-<header><div><small>SCOREKEEPER</small><h1>Rummy</h1></div><div aria-hidden="true"><i>1</i> <i>2</i> <i>3</i></div></header>
+<header><div><small>SCOREKEEPER</small><h1>Rummy</h1></div><div aria-hidden="true"><i>1</i> <i>2</i> <i>3</i></div></header><section id="install"><details><summary>Add Rummy to your iPhone</summary><p>In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App and tap Add. Launch Rummy once while online and wait for “Ready offline” below.</p><p>If your scores are missing, use Transfer game at the bottom of this page.</p></details></section>
 <section><details id="setup" open><summary id="count">Players</summary><div id="names"></div><button id="add">＋ Add player</button><p id="hint"></p></details></section>
 <section><h2 id="round"></h2><label for="winner">Who won?</label><select id="winner"></select>
 <p>Enter each loss in points. The minus sign is automatic. The winner gets the sum of all losses.</p>
 <div id="entries"></div><div id="award" class="award" aria-live="polite"></div>
 <button class="primary" id="save">Save round</button><div class="row"><button class="grow" id="undo">Undo last round</button><button class="grow" id="reset">New game</button></div><div role="status" id="message"></div></section>
 <section><h2>Scoreboard</h2><p id="lead"></p><div class="scroll" id="board"></div></section>
-<footer id="storage"></footer></main>
+<section><details><summary>Transfer game</summary><p>Tap Copy game in the original browser. In the new app, paste the game into the box and tap Load game. The copy includes names and scores.</p>
+<button id="copyGame">Copy game</button><label for="data">Game data</label><textarea id="data" rows="2" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Paste here"></textarea><button id="loadGame">Load game</button><p id="transferStatus" role="status"></p></details></section>
+<p id="offline" role="status"></p><footer id="storage"></footer></main>
 <dialog id="ask"><h2 id="prompt"></h2><p id="note"></p><form method="dialog" class="row"><button value="cancel">Cancel</button><button id="yes" value="yes" class="grow"></button></form></dialog>
 <script>
 const $=id=>document.getElementById(id),key='rummy-scorekeeper-v2';
@@ -76,4 +84,22 @@ function ask(title,note,action,fn){const d=$('ask');$('prompt').textContent=titl
 $('undo').onclick=()=>{const undo=()=>{const r=g.rounds.pop();g.win=r.w;g.draft=r.s.map(v=>v<0?String(-v):'');render('Last round reopened for editing.')};if(g.draft.some(Boolean)||g.win>=0)ask('Reopen the last round?','This replaces the unsaved round.','Reopen',undo);else undo()};
 $('reset').onclick=()=>ask('Start a new game?','All scores will be cleared. Player names will stay.','Clear scores',()=>{g.rounds=[];g.draft=g.names.map(()=>'');g.win=-1;$('setup').open=true;render('New game started.')});
 $('setup').open=!g.rounds.length;render();
+
+if(navigator.standalone)$('install').hidden=true;
+$('copyGame').onclick=async()=>{
+ const raw=JSON.stringify(g);$('data').value=raw;
+ try{await navigator.clipboard.writeText(raw);$('transferStatus').textContent='Game copied.'}catch{$('data').focus();$('data').select();$('transferStatus').textContent='Choose Copy to copy the selected game data.'}
+};
+$('loadGame').onclick=()=>{
+ try{
+ const x=JSON.parse($('data').value),n=x.names.length;
+ const player=i=>Number.isInteger(i)&&i>=0&&i<n;
+ if(!Array.isArray(x.names)||n<2||n>8||!x.names.every(v=>typeof v==='string'&&v.length<=30)||!(x.win===-1||player(x.win))||!Array.isArray(x.draft)||x.draft.length!==n||!x.draft.every(v=>typeof v==='string'&&/^[0-9]{0,8}$/.test(v))||!Array.isArray(x.rounds)||!x.rounds.every(r=>player(r.w)&&Array.isArray(r.s)&&r.s.length===n&&r.s.every((v,i)=>Number.isSafeInteger(v)&&(i===r.w?v>=0:v<=0&&v>=-99999999))&&r.s.reduce((a,b)=>a+b,0)===0))throw Error();
+ ask('Load this game?',n+' players, '+x.rounds.length+' rounds. This replaces the current game on this device.','Load game',()=>{g=x;$('data').value='';$('transferStatus').textContent='Game loaded.';render()})
+ }catch{$('transferStatus').textContent='Paste the complete data from Copy game.'}
+};
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='cached')$('offline').textContent='Ready offline'});
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(reg=>reg.active.postMessage('check')).catch(()=>{$('offline').textContent='Offline setup unavailable. Keep this page open.'});
+}
 </script></body></html>
